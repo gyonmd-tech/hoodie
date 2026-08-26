@@ -1,0 +1,6 @@
+{
+  "name": "HOODIE - Streetwear & Editorial Fashion",
+  "description": "High-fashion minimalist and brutalist streetwear e-commerce lookbook featuring oversized hoodies, caps, bags, athletic wear, and seasonal winter collections.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,324 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Anybody", sans-serif;
+  --font-body: "Hanken Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --color-surface: #faf9f9;
+  --color-surface-dim: #dbdad9;
+  --color-surface-container: #efeded;
+  --color-primary: #000000;
+  --color-secondary: #5e5f5c;
+  --color-brand-offwhite: #f4f3f0;
+}
+
+/* Global Smooth Behavior */
+html {
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  background: #faf9f9;
+  color: #000;
+  font-family: "Hanken Grotesk", sans-serif;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  border-radius: 0;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #000;
+  color: #fff;
+}
+
+/* Luxury Easing Variables */
+:root {
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.font-display-xl {
+  font-family: "Anybody", sans-serif;
+}
+
+.font-headline-md {
+  font-family: "Anybody", sans-serif;
+}
+
+.font-headline-lg {
+  font-family: "Anybody", sans-serif;
+}
+
+.font-body-lg {
+  font-family: "Hanken Grotesk", sans-serif;
+}
+
+.font-body-sm {
+  font-family: "Hanken Grotesk", sans-serif;
+}
+
+.font-nav-link {
+  font-family: "Hanken Grotesk", sans-serif;
+}
+
+.font-label-caps {
+  font-family: "JetBrains Mono", monospace;
+}
+
+/* Keyframes & Animations */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 24s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Fade In */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.35s var(--ease-expo) forwards;
+}
+
+/* Scale & Fade In (For Modals) */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.4s var(--ease-expo) forwards;
+}
+
+/* Slide Down Fade (For Dropdowns) */
+@keyframes slideDownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slideDownFade {
+  animation: slideDownFade 0.25s var(--ease-expo) forwards;
+}
+
+/* Slide Left Drawer */
+@keyframes slideLeft {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0%);
+  }
+}
+
+.animate-slideLeft {
+  animation: slideLeft 0.45s var(--ease-expo) forwards;
+}
+
+/* Slide Right Drawer */
+@keyframes slideRight {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0%);
+  }
+}
+
+.animate-slideRight {
+  animation: slideRight 0.45s var(--ease-expo) forwards;
+}
+
+/* Slide Up Fade (For Toast & Notifications) */
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slideUpFade {
+  animation: slideUpFade 0.4s var(--ease-expo) forwards;
+}
+
+/* Subtle Floating Animation */
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-floatSlow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+/* Soft Pulse for Badges */
+@keyframes pulseSoft {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.9;
+  }
+}
+
+.animate-pulseSoft {
+  animation: pulseSoft 2.5s ease-in-out infinite;
+}
+
+/* Gradient Mask for Seamless Marquee Edges */
+.mask-marquee {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 6%,
+    black 94%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 6%,
+    black 94%,
+    transparent 100%
+  );
+}
+
+/* Premium Transition Helpers */
+.transition-smooth {
+  transition: all 0.4s var(--ease-expo);
+}
+
+.transition-spring {
+  transition: all 0.45s var(--ease-spring);
+}
+
+.transition-transform-smooth {
+  transition: transform 0.6s var(--ease-expo);
+}
+
+.prose-copy {
+  margin-top: 3rem;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: rgb(0 0 0 / 0.62);
+}
+
+.prose-copy .lead {
+  font-size: 1.35rem;
+  line-height: 1.55;
+  color: #000;
+}
+
+.prose-copy h2 {
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+  font-family: "Anybody", sans-serif;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-weight: 900;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.prose-copy blockquote {
+  margin: 3rem 0;
+  border-block: 1px solid #000;
+  padding: 2rem 0;
+  font-family: "Anybody", sans-serif;
+  font-size: clamp(1.7rem, 4vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.05;
+  color: #000;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom Luxury Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #faf9f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 9999px;
+  transition: background 0.3s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #000000;
+}
